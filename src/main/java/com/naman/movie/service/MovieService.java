@@ -3,6 +3,7 @@ package com.naman.movie.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
@@ -19,14 +20,20 @@ public class MovieService {
         this.repo = repo;
     }
     
-    public boolean addMovie(Movie movie){
+    public int addMovie(Movie movie){
 
+        if (movie.getRuntime() <= 0){
+            return 2;
+        }
         try{
             repo.insert(movie);
-            return true;
+            return 0;
         }
         catch(DuplicateKeyException e){
-            return false;
+            return 1;
+        }
+        catch(DataAccessException e){
+            return 2;
         }
     }
 

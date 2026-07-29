@@ -25,22 +25,28 @@ public class MovieController {
         this.service = service;
     }
 
-    @GetMapping("/")
+    @GetMapping("/movies")
     public List<Movie> home(){
         return service.all();
     }
     
     @PostMapping("/movies/add")
     public String addMovie(@RequestBody Movie movie){
-        if (service.addMovie(movie) == true){
+        if (service.addMovie(movie) == 0){
             return "Added Successfully";
         }
-        return "Could not add movie. Movie already exists";
+        else if(service.addMovie(movie) == 1){
+            return "Could not add movie. Movie already exists";
+        }
+        else if(service.addMovie(movie) == 2){
+            return "Invalid Entries";
+        }
+        return null;
     }
 
     @GetMapping("/movies/search")
-    public List<Movie> searchMovie(@RequestParam String str){
-        return service.searchMovie(str);
+    public List<Movie> searchMovie(@RequestParam String q){
+        return service.searchMovie(q);
     }
 
     @GetMapping("/movies/genre/{genre}")

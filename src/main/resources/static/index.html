@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <title>Movie Manager</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <h1>Movie Database</h1>
+
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search by movie, actor or genre">
+
+        <button onclick="searchMovies()">
+            Search
+        </button>
+
+        <button onclick="showForm()">Add Movie</button>
+
+        <div id="addMovieForm" style="display:none;">
+
+            <input id="mname" placeholder="Movie Name">
+            <input id="lead" placeholder="Lead Actor">
+            <input id="runtime" type="number" placeholder="Runtime (min)">
+            <input id="release" type="date">
+            <input id="genre" placeholder="Genre">
+            
+            <button onclick="addMovie()">Add Movie</button>
+            <button onclick="hideForm()">Cancel</button>
+            
+        </div>
+
+        <div id="movies"></div>
+
+        <script src="script.js"></script>
+
+        
+
+    </body>
+</html>
