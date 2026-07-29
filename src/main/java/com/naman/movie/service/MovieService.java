@@ -1,0 +1,28 @@
+package com.naman.movie.service;
+
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.stereotype.Service;
+
+import com.naman.movie.repository.MovieRepository;
+import com.naman.movie.model.Movie;
+
+@Service
+public class MovieService {
+
+    private MovieRepository repo;
+
+    public void setRepo(MovieRepository repo){
+        this.repo = repo;
+    }
+    
+    public boolean addMovie(Movie movie){
+
+        try{
+            repo.insert(movie);
+            return true;
+        }
+        catch(DuplicateKeyException e){
+            return false;
+        }
+    }
+}
