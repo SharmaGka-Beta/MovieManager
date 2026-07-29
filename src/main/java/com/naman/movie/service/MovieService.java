@@ -37,4 +37,12 @@ public class MovieService {
     public List<Movie> filterByGenre(String genre){
         return repo.filterByGenre(genre);
     }
+
+    public List<Movie> all(){
+        return repo.returnAll();
+    }
+
+    public List<Movie> filterByRelease(int year){
+        return repo.filterByRelease(year);
+    }
 }

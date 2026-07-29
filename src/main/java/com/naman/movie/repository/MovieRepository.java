@@ -26,15 +26,31 @@ public class MovieRepository {
         
         String str = "insert into movies (mname, lead, runtime, release_date, genre) values (?, ?, ?, ?, ?)";
 
-        template.update(str, movie.getName(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre());
+        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre());
 
+    }
+
+    public List<Movie> returnAll(){
+        return template.query("select * from movies", new MovieRowMapper());
     }
 
     public List<Movie> search(String s){
 
-        String str = "select * from movies where mname like ? or lead like ? or genre like ?";
+        String str = """
+                        select * 
+                        from movies 
+                        where mname like ? 
+                            or lead like ? 
+                            or genre like ?
+                        order by
+                            case
+                                when mname like ? then 1
+                                when lead like ? then 2
+                                when genre like ? then 3
+                            end
+                    """;
 
-        return template.query(str, new MovieRowMapper(), "%" + s + "%", "%" + s + "%", "%" + s + "%");
+        return template.query(str, new MovieRowMapper(), "%" + s + "%", "%" + s + "%", "%" + s + "%", "%" + s + "%", "%" + s + "%", "%" + s + "%");
     }
 
     public List<Movie> filterByGenre(String genre){
@@ -42,5 +58,11 @@ public class MovieRepository {
         String str = "select * from movies where genre = ?";
 
         return template.query(str, new MovieRowMapper(), genre);
+    }
+
+    public List<Movie> filterByRelease(int year){
+        String str = "select * from movies where YEAR(release_date) = ?";
+
+        return template.query(str, new MovieRowMapper(), year);
     }
 }

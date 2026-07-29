@@ -20,7 +20,7 @@ public class Movie {
         this.id = id;
     }
 
-    public String getName(){
+    public String getMname(){
         return this.mname;
     }
 
