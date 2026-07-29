@@ -1,5 +1,7 @@
 package com.naman.movie.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -26,5 +28,9 @@ public class MovieService {
         catch(DuplicateKeyException e){
             return false;
         }
+    }
+
+    public List<Movie> searchMovie(String str){
+        return repo.search(str);
     }
 }

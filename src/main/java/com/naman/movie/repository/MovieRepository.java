@@ -1,5 +1,7 @@
 package com.naman.movie.repository;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -26,5 +28,12 @@ public class MovieRepository {
 
         template.update(str, movie.getName(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre());
 
+    }
+
+    public List<Movie> search(String s){
+
+        String str = "select * from movies where mname like ? or lead like ? or genre like ?";
+
+        return template.query(str, new MovieRowMapper(), "%" + s + "%", "%" + s + "%", "%" + s + "%");
     }
 }
