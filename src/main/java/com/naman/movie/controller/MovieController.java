@@ -3,9 +3,11 @@ package com.naman.movie.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,7 +30,7 @@ public class MovieController {
         return service.all();
     }
     
-    @PostMapping("/movies")
+    @PostMapping("/movies/add")
     public String addMovie(@RequestBody Movie movie){
         if (service.addMovie(movie) == true){
             return "Added Successfully";
@@ -49,5 +51,20 @@ public class MovieController {
     @GetMapping("/movies/year/{year}")
     public List<Movie> filterByRelease(@PathVariable int year){
         return service.filterByRelease(year);
+    }
+
+    @GetMapping("/movies/{id}")
+    public Movie searchById(@PathVariable int id){
+        return service.searchById(id);
+    }
+
+    @DeleteMapping("/movies/{id}")
+    public void deleteById(@PathVariable int id){
+        service.deleteById(id);
+    }
+
+    @PutMapping("/movies/{id}")
+    public void updateMovie(@RequestBody Movie movie, @PathVariable int id){
+        service.updateMovie(movie, id);
     }
 }

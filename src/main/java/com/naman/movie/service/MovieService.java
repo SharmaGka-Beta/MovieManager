@@ -45,4 +45,25 @@ public class MovieService {
     public List<Movie> filterByRelease(int year){
         return repo.filterByRelease(year);
     }
+
+    public Movie searchById(int id){
+        
+        List<Movie> result = repo.searchById(id);
+        if (result.isEmpty()){
+            return null;
+        }
+        return result.get(0);
+    }
+
+    public void deleteById(int id){
+        repo.deleteById(id);
+    }
+
+    public boolean updateMovie(Movie movie, int id){
+        if (searchById(id) == null){
+            return false;
+        }
+        repo.updateMovie(movie, id);
+        return true;
+    }
 }

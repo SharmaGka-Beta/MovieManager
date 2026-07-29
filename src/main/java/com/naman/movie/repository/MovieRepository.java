@@ -65,4 +65,21 @@ public class MovieRepository {
 
         return template.query(str, new MovieRowMapper(), year);
     }
+
+    public List<Movie> searchById(int id){
+        return template.query("select * from movies where id = ?", new MovieRowMapper(), id);
+    }
+
+    public void deleteById(int id){
+
+        String str = "delete from movies where id = ?";
+
+        template.update(str, id);
+    }
+    public void updateMovie(Movie movie, int id){
+
+        String str = "update movies set mname = ?, lead = ?, runtime = ?, release_date = ?, genre = ? where id = ?";
+
+        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre(), id);
+    }
 }
