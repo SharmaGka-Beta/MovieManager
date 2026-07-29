@@ -33,4 +33,8 @@ public class MovieService {
     public List<Movie> searchMovie(String str){
         return repo.search(str);
     }
+
+    public List<Movie> filterByGenre(String genre){
+        return repo.filterByGenre(genre);
+    }
 }

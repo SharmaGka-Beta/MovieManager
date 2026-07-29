@@ -36,4 +36,11 @@ public class MovieRepository {
 
         return template.query(str, new MovieRowMapper(), "%" + s + "%", "%" + s + "%", "%" + s + "%");
     }
+
+    public List<Movie> filterByGenre(String genre){
+
+        String str = "select * from movies where genre = ?";
+
+        return template.query(str, new MovieRowMapper(), genre);
+    }
 }
