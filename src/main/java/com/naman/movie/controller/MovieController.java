@@ -65,8 +65,12 @@ public class MovieController {
     }
 
     @DeleteMapping("/movies/{id}")
-    public void deleteById(@PathVariable int id){
-        service.deleteById(id);
+    public String deleteById(@PathVariable int id){
+
+        if (service.deleteById(id) == false){
+            return "Movie not found";
+        }
+        return "Deleted Successfully";
     }
 
     @PutMapping("/movies/{id}")

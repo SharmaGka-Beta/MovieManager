@@ -62,8 +62,12 @@ public class MovieService {
         return result.get(0);
     }
 
-    public void deleteById(int id){
+    public boolean deleteById(int id){
+        if (searchById(id) == null){
+            return false;
+        }
         repo.deleteById(id);
+        return true;
     }
 
     public boolean updateMovie(Movie movie, int id){

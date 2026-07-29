@@ -12,13 +12,35 @@ function displayMovies(movies) {
 
     for (const movie of movies) {
         div.innerHTML += `
-            <div>
+            <div class="movie">
                 <h3>${movie.mname}</h3>
                 <p>Lead: ${movie.lead}</p>
+                <p>Runtime: ${movie.runtime} min</p>
+                <p>Release: ${movie.release}</p>
                 <p>Genre: ${movie.genre}</p>
-                <hr>
+
+                <button onclick="deleteMovie(${movie.id})">
+                    Delete
+                </button>
             </div>
         `;
+    }
+}
+
+async function deleteMovie(id) {
+
+    if (!confirm("Delete this movie?"))
+        return;
+
+    const response = await fetch(`/movies/${id}`, {
+        method: "DELETE"
+    });
+
+    if (response.ok) {
+        loadMovies();
+    }
+    else {
+        alert("Could not delete movie.");
     }
 }
 
@@ -73,7 +95,6 @@ async function loadMovies(){
     const response = await fetch("/movies");
     const movies = await response.json();
 
-    console.log(movies);
 
     displayMovies(movies)
 }
