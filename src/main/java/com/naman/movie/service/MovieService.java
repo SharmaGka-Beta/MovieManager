@@ -1,5 +1,6 @@
 package com.naman.movie.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +12,7 @@ public class MovieService {
 
     private MovieRepository repo;
 
+    @Autowired
     public void setRepo(MovieRepository repo){
         this.repo = repo;
     }

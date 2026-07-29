@@ -9,9 +9,9 @@ public class Movie {
     private int runtime;
     private LocalDate release;
     private String genre;
-    private int id;
+    private Integer id;
 
-    public Movie(String mname, String lead, int runtime, LocalDate release, String genre, int id){
+    public Movie(String mname, String lead, int runtime, LocalDate release, String genre, Integer id){
         this.mname = mname;
         this.lead = lead;
         this.runtime = runtime;
@@ -40,7 +40,7 @@ public class Movie {
         return this.genre;
     }
 
-    public int getId(){
+    public Integer getId(){
         return this.id;
     }
 

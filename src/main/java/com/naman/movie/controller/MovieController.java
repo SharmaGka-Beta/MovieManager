@@ -18,7 +18,7 @@ public class MovieController {
         this.service = service;
     }
     
-    @PostMapping("/")
+    @PostMapping("/movies")
     public String addMovie(@RequestBody Movie movie){
         if (service.addMovie(movie) == true){
             return "Added Successfully";

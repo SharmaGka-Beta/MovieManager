@@ -1,5 +1,6 @@
 package com.naman.movie.repository;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -10,6 +11,7 @@ public class MovieRepository {
     
     private JdbcTemplate template;
 
+    @Autowired
     public void setTemplate(JdbcTemplate template){
         this.template = template;
     }
@@ -20,7 +22,7 @@ public class MovieRepository {
 
     public void insert(Movie movie){
         
-        String str = "insert into movies (mname, lead, runtime, release, genre) values (?, ?, ?, ?, ?)";
+        String str = "insert into movies (mname, lead, runtime, release_date, genre) values (?, ?, ?, ?, ?)";
 
         template.update(str, movie.getName(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre());
 
