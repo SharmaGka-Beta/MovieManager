@@ -155,22 +155,6 @@ function clearForm() {
     document.getElementById("genre").value = "";
 }
 
-async function filterByYear() {
-
-    document.getElementById("genreFilter").value = "";
-
-    const year = document.getElementById("yearFilter").value;
-
-    if (year === "") {
-        loadMovies();
-        return;
-    }
-
-    const response = await fetch(`/movies/year/${year}`);
-    const movies = await response.json();
-
-    displayMovies(movies);
-}
 
 async function filterByGenre() {
 

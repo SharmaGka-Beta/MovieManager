@@ -119,15 +119,6 @@ button:hover {
     display: inline-block;
 }
 
-#yearFilter {
-    width: 180px;
-    height: 40px;
-    padding: 0 40px 0 12px;
-    border: 1px solid #ccc;
-    border-radius: 20px;
-    box-sizing: border-box;
-}
-
 .modal {
     display: none;
 

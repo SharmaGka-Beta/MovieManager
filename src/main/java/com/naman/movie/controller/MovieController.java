@@ -54,11 +54,6 @@ public class MovieController {
         return service.filterByGenre(genre);
     }
 
-    @GetMapping("/movies/year/{year}")
-    public List<Movie> filterByRelease(@PathVariable int year){
-        return service.filterByRelease(year);
-    }
-
     @GetMapping("/movies/{id}")
     public Movie searchById(@PathVariable int id){
         return service.searchById(id);

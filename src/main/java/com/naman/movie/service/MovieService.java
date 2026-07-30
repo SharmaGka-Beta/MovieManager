@@ -38,7 +38,14 @@ public class MovieService {
     }
 
     public List<Movie> searchMovie(String str){
-        return repo.search(str);
+        Integer year = null;
+        try{
+            year = Integer.parseInt(str);
+        }
+        catch(NumberFormatException e){
+
+        }
+        return repo.search(str, year);
     }
 
     public List<Movie> filterByGenre(String genre){
@@ -47,10 +54,6 @@ public class MovieService {
 
     public List<Movie> all(){
         return repo.returnAll();
-    }
-
-    public List<Movie> filterByRelease(int year){
-        return repo.filterByRelease(year);
     }
 
     public Movie searchById(int id){
