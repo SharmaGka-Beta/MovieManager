@@ -82,4 +82,11 @@ public class MovieRepository {
 
         template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre(), id);
     }
+
+    public List<String> getGenres(){
+        
+        String str = "select distinct genre from movies order by genre";
+
+        return template.queryForList(str, String.class);
+    }
 }

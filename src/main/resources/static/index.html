@@ -11,28 +11,53 @@
 
         <h1>Movie Database</h1>
 
-        <input
-            type="text"
-            id="searchBox"
-            placeholder="Search by movie, actor or genre">
 
-        <button onclick="searchMovies()">
-            Search
-        </button>
+        <div class="toolbar">
 
-        <button onclick="showForm()">Add Movie</button>
-
-        <div id="addMovieForm" style="display:none;">
-
-            <input id="mname" placeholder="Movie Name">
-            <input id="lead" placeholder="Lead Actor">
-            <input id="runtime" type="number" placeholder="Runtime (min)">
-            <input id="release" type="date">
-            <input id="genre" placeholder="Genre">
+            <div class="search-container">
+                <input
+                type="text"
+                id="searchBox"
+                placeholder="Search by movie, actor or genre"
+                onkeydown="if (event.key === 'Enter') searchMovies()">
+                
+            </div>
             
-            <button onclick="addMovie()">Add Movie</button>
-            <button onclick="hideForm()">Cancel</button>
+            <button onclick="showForm()">Add Movie</button>
             
+            <div class="filter-container">
+                <input
+                type="number"
+                id="yearFilter"
+                placeholder="Release Year"
+                onkeydown="if (event.key === 'Enter') filterByYear()">
+                
+            </div>
+            
+            <select id="genreFilter" onchange="filterByGenre()">
+                <option value="">All Genres</option>
+            </select>
+            
+            <button onclick="clearFilters()">
+                Clear Filters
+            </button>
+            
+        </div>
+
+        <div id="modal" class="modal">
+                
+            <div class="modal-content">
+                
+                <input id="mname" placeholder="Movie Name">
+                <input id="lead" placeholder="Lead Actor">
+                <input id="runtime" type="number" placeholder="Runtime (min)">
+                <input id="release" type="date">
+                <input id="genre" placeholder="Genre">
+                
+                <button id="submitButton" onclick="addMovie()">Add Movie</button>
+                <button onclick="hideForm()">Cancel</button>
+                
+            </div>
         </div>
 
         <div id="movies"></div>

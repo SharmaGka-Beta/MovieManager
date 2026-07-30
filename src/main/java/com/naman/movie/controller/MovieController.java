@@ -74,7 +74,15 @@ public class MovieController {
     }
 
     @PutMapping("/movies/{id}")
-    public void updateMovie(@RequestBody Movie movie, @PathVariable int id){
-        service.updateMovie(movie, id);
+    public String updateMovie(@RequestBody Movie movie, @PathVariable int id){
+
+        if (service.updateMovie(movie, id) == false){
+            return "Movie not found";
+        }
+        return "Updated Successfully";
+    }
+    @GetMapping("/movies/genres")
+    public List<String> getGenres(){
+        return service.getGenres();
     }
 }

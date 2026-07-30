@@ -77,4 +77,7 @@ public class MovieService {
         repo.updateMovie(movie, id);
         return true;
     }
+    public List<String> getGenres(){
+        return repo.getGenres();
+    }
 }
