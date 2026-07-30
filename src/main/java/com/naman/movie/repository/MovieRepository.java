@@ -53,6 +53,7 @@ public class MovieRepository {
                                 when mname like ? then 1
                                 when lead like ? then 2
                                 when genre like ? then 3
+                                else 4
                             end
                     """;
 
