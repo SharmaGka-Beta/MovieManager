@@ -17,19 +17,34 @@ function displayMovies(movies) {
     for (const movie of movies) {
         div.innerHTML += `
             <div class="movie">
-                <h3>${movie.mname}</h3>
-                <p>Lead: ${movie.lead}</p>
-                <p>Runtime: ${movie.runtime} min</p>
-                <p>Release: ${movie.release}</p>
-                <p>Genre: ${movie.genre}</p>
 
-                <button onclick='editMovie(${JSON.stringify(movie)})'>
-                    Edit
-                </button>
+                <div class="movie-content">
 
-                <button onclick="deleteMovie(${movie.id})">
-                    Delete
-                </button>
+                    <img
+                        class="poster"
+                        src="${movie.poster}"
+                        alt="${movie.mname}">
+
+                    <div class="movie-info">
+                        <h3>${movie.mname}</h3>
+                        <p>Lead: ${movie.lead}</p>
+                        <p>Runtime: ${movie.runtime} min</p>
+                        <p>Release: ${movie.release}</p>
+                        <p>Genre: ${movie.genre}</p>
+                    </div>
+
+                </div>
+
+                <div class="movie-buttons">
+
+                    <button onclick='editMovie(${JSON.stringify(movie)})'>
+                        Edit
+                    </button>
+
+                    <button onclick="deleteMovie(${movie.id})">
+                        Delete
+                    </button>
+                </div>
             </div>
         `;
     }
@@ -63,6 +78,7 @@ function editMovie(movie) {
     document.getElementById("runtime").value = movie.runtime;
     document.getElementById("release").value = movie.release;
     document.getElementById("genre").value = movie.genre;
+    document.getElementById("poster").value = movie.poster;
 
     document.getElementById("submitButton").innerText = "Update Movie";
 
@@ -79,10 +95,11 @@ async function deleteMovie(id) {
     });
 
     if (response.ok) {
+        showToast("Deleted Successfully")
         loadMovies();
     }
     else {
-        alert("Could not delete movie.");
+        showToast("Could not delete movie.");
     }
 }
 
@@ -93,7 +110,8 @@ async function addMovie() {
         lead: document.getElementById("lead").value,
         runtime: Number(document.getElementById("runtime").value),
         release: document.getElementById("release").value,
-        genre: document.getElementById("genre").value
+        genre: document.getElementById("genre").value,
+        poster: document.getElementById("poster").value
     };
 
     let response;
@@ -124,7 +142,7 @@ async function addMovie() {
 
     const message = await response.text();
 
-    alert(message);
+    showToast(message);
 
     if (response.ok) {
         hideForm();
@@ -153,6 +171,7 @@ function clearForm() {
     document.getElementById("runtime").value = "";
     document.getElementById("release").value = "";
     document.getElementById("genre").value = "";
+    document.getElementById("poster").value = "";
 }
 
 
@@ -194,6 +213,18 @@ async function searchMovies() {
     const movies = await response.json();
 
     displayMovies(movies);
+}
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2000);
 }
 
 document.addEventListener("keydown", function (event) {

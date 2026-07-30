@@ -16,7 +16,8 @@ public class MovieRowMapper implements RowMapper<Movie>{
                                 rs.getInt("runtime"), 
                                 rs.getDate("release_date").toLocalDate(), 
                                 rs.getString("genre"), 
-                                rs.getInt("id"));
+                                rs.getInt("id"),
+                                rs.getString("poster"));
 
         return movie;
     }

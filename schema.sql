@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS movies(
 	runtime INT NOT NULL,
 	release_date DATE NOT NULL,
 	genre VARCHAR(20) NOT NULL,
+	poster VARCHAR(500),
 	PRIMARY KEY (id)
 );
 

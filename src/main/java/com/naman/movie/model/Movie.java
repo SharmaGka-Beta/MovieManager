@@ -10,14 +10,16 @@ public class Movie {
     private LocalDate release;
     private String genre;
     private Integer id;
+    private String poster;
 
-    public Movie(String mname, String lead, int runtime, LocalDate release, String genre, Integer id){
+    public Movie(String mname, String lead, int runtime, LocalDate release, String genre, Integer id, String poster){
         this.mname = mname;
         this.lead = lead;
         this.runtime = runtime;
         this.release = release;
         this.genre = genre;
         this.id = id;
+        this.poster = poster;
     }
 
     public String getMname(){
@@ -42,6 +44,10 @@ public class Movie {
 
     public Integer getId(){
         return this.id;
+    }
+
+    public String getPoster(){
+        return this.poster;
     }
 
 }

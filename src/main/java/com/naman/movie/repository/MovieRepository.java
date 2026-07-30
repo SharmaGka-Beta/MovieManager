@@ -24,9 +24,9 @@ public class MovieRepository {
 
     public void insert(Movie movie){
         
-        String str = "insert into movies (mname, lead, runtime, release_date, genre) values (?, ?, ?, ?, ?)";
+        String str = "insert into movies (mname, lead, runtime, release_date, genre, poster) values (?, ?, ?, ?, ?, ?)";
 
-        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre());
+        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre(), movie.getPoster());
 
     }
 
@@ -82,9 +82,9 @@ public class MovieRepository {
     }
     public void updateMovie(Movie movie, int id){
 
-        String str = "update movies set mname = ?, lead = ?, runtime = ?, release_date = ?, genre = ? where id = ?";
+        String str = "update movies set mname = ?, lead = ?, runtime = ?, release_date = ?, genre = ?, poster = ? where id = ?";
 
-        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre(), id);
+        template.update(str, movie.getMname(), movie.getLead(), movie.getRuntime(), movie.getRelease(), movie.getGenre(), movie.getPoster(), id);
     }
 
     public List<String> getGenres(){

@@ -7,6 +7,8 @@
         <link rel="stylesheet" href="style.css">
     </head>
 
+    <div id="toast"></div>
+
     <body>
 
         <h1>Movie Database</h1>
@@ -28,7 +30,7 @@
             <select id="genreFilter" onchange="filterByGenre()">
                 <option value="">All Genres</option>
             </select>
-            
+
             <button onclick="showForm()">Add Movie</button>
             
         </div>
@@ -42,6 +44,7 @@
                 <input id="runtime" type="number" placeholder="Runtime (min)">
                 <input id="release" type="date">
                 <input id="genre" placeholder="Genre">
+                <input id="poster" placeholder="Poster Image URL">
                 
                 <button id="submitButton" onclick="addMovie()">Add Movie</button>
                 <button onclick="hideForm()">Cancel</button>
