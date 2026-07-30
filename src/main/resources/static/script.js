@@ -158,7 +158,7 @@ function clearForm() {
 
 async function filterByGenre() {
 
-    document.getElementById("yearFilter").value = "";
+    console.log("Genre changed");
 
     const genre = document.getElementById("genreFilter").value;
 
@@ -173,14 +173,6 @@ async function filterByGenre() {
     displayMovies(movies);
 }
 
-async function clearFilters() {
-
-    document.getElementById("searchBox").value = "";
-    document.getElementById("yearFilter").value = "";
-    document.getElementById("genreFilter").value = "";
-
-    await loadMovies();
-}
 
 async function loadMovies(){
 

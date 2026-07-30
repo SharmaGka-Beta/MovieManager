@@ -27,21 +27,6 @@ select {
     flex: 1;
 }
 
-.edit-btn {
-    background: #f39c12;
-}
-
-.edit-btn:hover {
-    background: #e67e22;
-}
-
-.delete-btn {
-    background: #e74c3c;
-}
-
-.delete-btn:hover {
-    background: #c0392b;
-}
 
 button {
     padding: 10px 18px;
@@ -107,17 +92,13 @@ button:hover {
 #searchBox {
     width: 320px;
     height: 40px;
-    padding: 0 40px 0 12px; /* leave room for the icon */
+    padding: 0 40px 0 12px;
     border: 1px solid #ccc;
     border-radius: 20px;
     box-sizing: border-box;
 }
 
 
-.filter-container {
-    position: relative;
-    display: inline-block;
-}
 
 .modal {
     display: none;
